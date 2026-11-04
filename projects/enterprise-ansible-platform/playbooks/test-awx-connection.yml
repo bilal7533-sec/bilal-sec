@@ -1,0 +1,17 @@
+---
+- name: Test AWX Connection to Linux Servers
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Test Ansible connectivity
+      ansible.builtin.ping:
+
+    - name: Show hostname
+      ansible.builtin.command: hostname
+      register: hostname_output
+      changed_when: false
+
+    - name: Display hostname
+      ansible.builtin.debug:
+        msg: "Connected successfully to {{ hostname_output.stdout }}"
