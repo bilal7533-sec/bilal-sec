@@ -51,11 +51,11 @@ Do not edit a rule before recording its current behavior.
 
 ~~~bash
 # Find the two existing ElastAlert rule files in the lab tree.
-sudo find /opt/enterprise-security-lab -type f \\
-  \( -name 'failed-ssh-rule.yaml' -o -name 'blocked-connections-rule.yaml' \) -print
+sudo find /opt/enterprise-security-lab -type f -name 'failed-ssh-rule.yaml' -print
+sudo find /opt/enterprise-security-lab -type f -name 'blocked-connections-rule.yaml' -print
 
 # Find the running ElastAlert container and version.
-docker ps --format 'table {{.Names}}\\t{{.Image}}' | grep -i elastalert
+docker ps --format '{{.Names}} {{.Image}}' | grep -i elastalert
 
 # Confirm the Snort local rules currently present.
 sudo grep -nE 'sid:(1000001|1000002)' /etc/snort/rules/local.rules
@@ -84,8 +84,12 @@ This is an example filter, not a ready-made universal exception. If the rule sea
 Locate the ElastAlert config and test binary from the actual running container instead of guessing the container name or config path:
 
 ~~~bash
-EA_CONTAINER=$(docker ps --format '{{.Names}}' | grep -i -m1 elastalert)
-printf 'ElastAlert container: %s\\n' "$EA_CONTAINER"
+EA_CONTAINER=$(docker ps --format '{{.Names}}' | grep -i -m1 elastalert || true)
+if [ -z "$EA_CONTAINER" ]; then
+  echo "ElastAlert container not found; inspect docker ps first." >&2
+  exit 1
+fi
+printf 'ElastAlert container: %s\n' "$EA_CONTAINER"
 docker exec "$EA_CONTAINER" elastalert-test-rule --help
 ~~~
 
