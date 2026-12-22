@@ -72,7 +72,7 @@ These values are the retained learning-lab baseline. Re-run verification command
 cat /etc/redhat-release
 hostnamectl --static
 ip -br addr
-docker ps --format 'table {{.Names}}\\t{{.Image}}\\t{{.Status}}'
+docker ps --format '{{.Names}} {{.Image}} {{.Status}}'
 systemctl is-active filebeat
 systemctl is-active auditd
 ~~~
