@@ -54,7 +54,7 @@ sudo find /opt/enterprise-security-lab -type f -name 'blocked-connections-rule.y
 sudo grep -nE 'sid:(1000001|1000002)' /etc/snort/rules/local.rules
 
 # Identify the ElastAlert container.
-docker ps --format 'table {{.Names}}\\t{{.Image}}' | grep -i elastalert
+docker ps --format '{{.Names}} {{.Image}} {{.Status}}'
 ~~~
 
 In Kibana, open **Security → Rules** and record rule name, enabled state, severity, risk score, schedule, index pattern, tags, last execution, and last alert. In ElastAlert, record each rule's source file, index, filter, threshold, alert destination, and recent matches.
