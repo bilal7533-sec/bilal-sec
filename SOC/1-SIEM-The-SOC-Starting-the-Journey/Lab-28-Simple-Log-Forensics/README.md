@@ -81,8 +81,7 @@ grep -Ei 'Failed password|Invalid user|authentication failure' \
 
 # Count repeated messages by source IP where the standard sshd text exists.
 grep 'Failed password' ~/soc-lab28-evidence/sshd-window.txt \
-  | grep -oE 'from ([0-9]{1,3}\\.){3}[0-9]{1,3}' \
-  | sort | uniq -c | sort -nr
+grep 'Failed password' ~/soc-lab28-evidence/sshd-window.txt | grep -Eo 'from ([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr
 ~~~
 
 Then compare the same time range in Kibana Discover. Search for the user, source IP, host, and related Wazuh rule IDs. The earlier Wazuh FIM lab used rule IDs 550, 553, and 554 for file-change activity; those IDs are not authentication verdicts.
