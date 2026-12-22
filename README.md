@@ -28,6 +28,14 @@ Covers data-driven account provisioning, Linux group lifecycle, shell and home-d
 
 Project: https://github.com/bilal7533-sec/bilal-sec/tree/main/projects/enterprise-linux-user-access-management
 
+## SOC Labs — SIEM and Security Operations
+
+A structured SOC learning track using the Zero-to-Understanding Method: problem and scenario, concepts, architecture, practical implementation, output interpretation, verification, SOC application, limitations, and a knowledge check.
+
+- [SOC learning method](SOC/README.md)
+- [1 — SIEM: The SOC Starting the Journey](SOC/1-SIEM-The-SOC-Starting-the-Journey/README.md)
+- [Lab 23 — Threat Intelligence Feeds: SIEM Integration and IOC Correlation](SOC/1-SIEM-The-SOC-Starting-the-Journey/Lab-23-Threat-Intelligence-Feeds/README.md)
+
 ## Security focus
 
 SOC Analyst | Linux Administration | Vulnerability Assessment | Cloud Security | OT/SCADA Security
