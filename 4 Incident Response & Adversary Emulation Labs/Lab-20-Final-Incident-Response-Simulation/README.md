@@ -66,8 +66,11 @@ MARKER="$BASE/simulated-indicator.txt"
 
 # Harmless synthetic marker; no exploit or malware is executed.
 printf 'SIMULATED incident marker\ncreated=%s\n' "$STAMP" > "$MARKER"
-sha256sum "$MARKER" > "$BASE/evidence/marker.sha256"
 cp -p "$MARKER" "$BASE/evidence/"
+(
+  cd "$BASE/evidence"
+  sha256sum "$(basename "$MARKER")" > marker.sha256
+)
 
 printf '%s\t%s\n' "$STAMP" \
   'Synthetic marker created for Lab 20' \
@@ -90,7 +93,7 @@ echo "Lab evidence package: $BASE"
 ## 7. Verification
 
 - Evidence and quarantine copies exist hon.
-- `cd "$BASE/evidence" && sha256sum -c marker.sha256` se evidence integrity verify karein (marker copy ka filename hash file ke path ke mutabiq adjust ho sakta hai).
+- `cd "$BASE/evidence" && sha256sum -c marker.sha256` se evidence copy ki integrity verify karein.
 - Timeline mein event order and timestamps inspect karein.
 - Wazuh alert, Suricata EVE event and Zeek logs ko host/time ke mutabiq correlate karein.
 - Alert absent ho to report mein "not observed" likhein—synthetic expected output fabricate na karein.
