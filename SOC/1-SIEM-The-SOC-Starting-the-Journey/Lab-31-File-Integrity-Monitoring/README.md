@@ -81,7 +81,7 @@ Expected audit records include the watched path, operation, timestamp, and proce
 Remove only the temporary watch after collecting evidence:
 
 ~~~bash
-sudo auditctl -W /var/tmp/soc-lab31/test-config.txt -p wa -k soc_lab31_fim
+sudo auditctl -W /var/tmp/soc-lab31/test-config.txt
 sudo auditctl -l | grep -F soc_lab31_fim || echo 'Temporary watch removed'
 ~~~
 
