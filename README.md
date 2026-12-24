@@ -36,12 +36,6 @@ A structured SOC learning track using the Zero-to-Understanding Method: problem 
 - [1 — SIEM: The SOC Starting the Journey](SOC/1-SIEM-The-SOC-Starting-the-Journey/README.md)
 - [Lab 23 — Threat Intelligence Feeds: SIEM Integration and IOC Correlation](SOC/1-SIEM-The-SOC-Starting-the-Journey/Lab-23-Threat-Intelligence-Feeds/README.md)
 
-## Incident Response & Adversary Emulation Labs
-
-A 20-lab learning track built with the Zero-to-Understanding method. Each lab documents the scenario, concepts, workflow, scripts, input/purpose/output, verification, SOC application, safeguards and knowledge checks.
-
-Project folder: [4 Incident Response & Adversary Emulation Labs](4%20Incident%20Response%20%26%20Adversary%20Emulation%20Labs/README.md)
-
 ## Security focus
 
 SOC Analyst | Linux Administration | Vulnerability Assessment | Cloud Security | OT/SCADA Security
